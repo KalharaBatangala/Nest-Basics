@@ -1,10 +1,11 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 
 @Injectable()
 export class UsersService {
     private users = [
     { id: 1, name: 'Kalhara' },
     { id: 2, name: 'Alex' },
+    { id: 3, name: 'Ruwanthika' },
   ];
 
   findAll() {
@@ -12,7 +13,11 @@ export class UsersService {
   }
 
   findOne(id: number) {
-    return this.users.find((user) => user.id === id);
+    const user = this.users.find(u => u.id === id);
+    if (!user) {
+      throw new NotFoundException(`User with id ${id} not found`);
+    }
+    return user;
   }
 
   create(name: string) {
