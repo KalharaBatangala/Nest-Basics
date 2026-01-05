@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
 
 @Injectable()
 export class UsersService {
@@ -25,6 +25,9 @@ export class UsersService {
       id: this.users.length + 1,
       name: name,
     };
+    if (this.users.find((u) => u.name === name)) {
+      throw new ConflictException(`User with name ${name} already exists`);
+    }
     this.users.push(newUser);
     return newUser;
   }
